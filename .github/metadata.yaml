@@ -1,0 +1,10 @@
+description: "A slug for Swift: a short lowercase name for an address, made from any text."
+homepage: "https://rule.codes"
+topics:
+  - slug
+  - swift
+  - text
+  - unicode
+readme:
+  family: E
+layer: compositions
