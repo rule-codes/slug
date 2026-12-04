@@ -35,6 +35,8 @@ extension Slug.Fold.Decomposition {
                 if let jamo = Unicode.Scalar(value) { scalars.append(jamo) }
             }
         } else if let decomposed = table[scalar] {
+            // swift-linter:disable:next string utf8 scanning
+            // REASON: canonical decomposition (Unicode Standard, Normalization Form D) is defined over Unicode scalars.
             scalars.append(contentsOf: decomposed.unicodeScalars)
         } else {
             scalars.append(scalar)

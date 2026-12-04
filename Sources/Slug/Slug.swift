@@ -25,15 +25,15 @@ extension Slug {
     public init?(label: some StringProtocol) {
         var text = ""
         var gap = false
-        for scalar in Fold(label).description.unicodeScalars {
-            switch scalar {
-            case ".", "'", "\u{2019}":
+        for unit in Fold(label).description.replacing("\u{2019}", with: "").utf8 {
+            switch unit {
+            case 0x2E, 0x27:
                 continue
 
-            case "a"..."z", "0"..."9":
+            case 0x61...0x7A, 0x30...0x39:
                 if gap, !text.isEmpty { text.append("-") }
                 gap = false
-                text.unicodeScalars.append(scalar)
+                text.append(Character(Unicode.Scalar(unit)))
 
             default:
                 gap = true

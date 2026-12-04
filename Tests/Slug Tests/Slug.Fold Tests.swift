@@ -55,7 +55,11 @@ extension Slug.Fold.Test.Unit {
     @Test func `every decomposition equals its scalar and is whole`() {
         let broken = Slug.Fold.Decomposition.table.filter { scalar, decomposed in
             String(scalar) != decomposed
+                // swift-linter:disable:next string utf8 scanning
+                // REASON: canonical decomposition (Normalization Form D) is defined over Unicode scalars.
                 || Slug.Fold.Decomposition.canonical(decomposed) != Array(decomposed.unicodeScalars)
+                // swift-linter:disable:next string utf8 scanning
+                // REASON: canonical decomposition (Normalization Form D) is defined over Unicode scalars.
                 || Slug.Fold.Decomposition.canonical(String(scalar)) != Array(decomposed.unicodeScalars)
         }
         #expect(broken.isEmpty)
