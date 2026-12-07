@@ -7,4 +7,5 @@ topics:
   - unicode
 readme:
   family: E
+embedded-target: Slug
 layer: compositions
