@@ -25,7 +25,15 @@ extension Slug {
     public init?(label: some StringProtocol) {
         var text = ""
         var gap = false
-        for unit in Fold(label).description.replacing("\u{2019}", with: "").utf8 {
+        let units = Fold(label).description.utf8
+        var index = units.startIndex
+        while index < units.endIndex {
+            let unit = units[index]
+            if unit == 0xE2, units[index...].starts(with: "\u{2019}".utf8) {
+                index = units.index(index, offsetBy: 3)
+                continue
+            }
+            index = units.index(after: index)
             switch unit {
             case 0x2E, 0x27:
                 continue

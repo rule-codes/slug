@@ -11,6 +11,15 @@ extension Slug.Fold.Test {
     @Suite struct `Edge Case` {}
 }
 
+extension Slug.Fold.Decomposition {
+    /// The scalars that ``canonical(_:_:)`` gives, collected.
+    static func canonical(_ text: String) -> [Unicode.Scalar] {
+        var scalars: [Unicode.Scalar] = []
+        canonical(text) { scalars.append($0) }
+        return scalars
+    }
+}
+
 extension Slug.Fold.Test.Unit {
     @Test func `text is lowercased`() {
         #expect(Slug.Fold("Hello WORLD").description == "hello world")
@@ -87,6 +96,16 @@ extension Slug.Fold.Test.`Edge Case` {
         #expect(
             Slug.Fold.Decomposition.canonical("\u{E39}\u{1AB3}\u{F73}") == ["\u{E39}", "\u{F71}", "\u{F72}", "\u{1AB3}"]
         )
+    }
+
+    @Test func `a run of marks longer than the inline storage is put in canonical order`() {
+        let acute = String(repeating: "\u{301}", count: 40)
+        let below = String(repeating: "\u{323}", count: 40)
+        let scalars = Slug.Fold.Decomposition.canonical("a" + acute + below + "b\u{301}\u{323}")
+        let expected: [Unicode.Scalar] =
+            ["a"] + Array(repeating: "\u{323}", count: 40) + Array(repeating: "\u{301}", count: 40)
+            + ["b", "\u{323}", "\u{301}"]
+        #expect(scalars == expected)
     }
 
     @Test func `hangul syllables decompose`() {

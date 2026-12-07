@@ -11,7 +11,7 @@ extension Slug {
         public init(_ text: some StringProtocol) {
             var folded = ""
             var space = false
-            for decomposed in Decomposition.canonical(text) {
+            Decomposition.canonical(text) { decomposed in
                 for scalar in decomposed.properties.lowercaseMapping.unicodeScalars {
                     if scalar.properties.generalCategory == .nonspacingMark { continue }
                     if scalar.properties.isWhitespace {

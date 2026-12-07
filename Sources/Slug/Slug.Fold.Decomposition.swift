@@ -4,42 +4,38 @@ extension Slug.Fold {
 }
 
 extension Slug.Fold.Decomposition {
-    /// The scalars of `text` in Normalization Form D.
-    static func canonical(_ text: some StringProtocol) -> [Unicode.Scalar] {
-        var scalars: [Unicode.Scalar] = []
+    /// Calls `body` with each scalar of `text` in Normalization Form D, in order.
+    ///
+    /// Each run of scalars with a combining class other than 0 is held until it ends and then
+    /// given in canonical order, so no storage is allocated for the text as a whole.
+    static func canonical(_ text: some StringProtocol, _ body: (Unicode.Scalar) -> Void) {
+        var marks = Marks()
         for scalar in text.unicodeScalars {
-            let start = scalars.count
-            append(scalar, to: &scalars)
-            for index in scalars.indices[start...] {
-                let mark = scalars[index]
-                let order = mark.properties.canonicalCombiningClass
-                guard order != .notReordered else { continue }
-                var position = index
-                while position > 0, scalars[position - 1].properties.canonicalCombiningClass > order {
-                    scalars[position] = scalars[position - 1]
-                    position -= 1
+            decompose(scalar) { decomposed in
+                if decomposed.properties.canonicalCombiningClass == .notReordered {
+                    marks.flush(body)
+                    body(decomposed)
+                } else {
+                    marks.insert(decomposed)
                 }
-                scalars[position] = mark
             }
         }
-        return scalars
+        marks.flush(body)
     }
 
-    private static func append(_ scalar: Unicode.Scalar, to scalars: inout [Unicode.Scalar]) {
+    private static func decompose(_ scalar: Unicode.Scalar, _ body: (Unicode.Scalar) -> Void) {
         let syllable = scalar.value &- 0xAC00
         if syllable < 11172 {
-            let leading = 0x1100 + syllable / 588
-            let vowel = 0x1161 + syllable % 588 / 28
-            let trailing = 0x11A7 + syllable % 28
-            for value in [leading, vowel, trailing] where value != 0x11A7 {
-                if let jamo = Unicode.Scalar(value) { scalars.append(jamo) }
-            }
+            let trailing = syllable % 28
+            if let leading = Unicode.Scalar(0x1100 + syllable / 588) { body(leading) }
+            if let vowel = Unicode.Scalar(0x1161 + syllable % 588 / 28) { body(vowel) }
+            if trailing != 0, let final = Unicode.Scalar(0x11A7 + trailing) { body(final) }
         } else if let decomposed = table[scalar] {
             // swift-linter:disable:next string utf8 scanning
             // REASON: canonical decomposition (Unicode Standard, Normalization Form D) is defined over Unicode scalars.
-            scalars.append(contentsOf: decomposed.unicodeScalars)
+            for part in decomposed.unicodeScalars { body(part) }
         } else {
-            scalars.append(scalar)
+            body(scalar)
         }
     }
 
