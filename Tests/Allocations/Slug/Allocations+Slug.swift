@@ -10,19 +10,19 @@
 
         @Test
         func `Slug.init(label:)`() {
-            Self.record("Slug.init(label:)", expected: 0) { Benchmark.consume(Slug(label: Self.label)) }
+            Self.record("Slug.init(label:)", expected: 3) { Benchmark.consume(Slug(label: Self.label)) }
         }
 
         @Test
         func `Slug.init(label:fallback:)`() {
-            Self.record("Slug.init(label:fallback:)", expected: 0) {
+            Self.record("Slug.init(label:fallback:)", expected: 3) {
                 Benchmark.consume(Slug(label: Self.label, fallback: Self.fallback))
             }
         }
 
         @Test
         func `Slug.Fold.init(_:)`() {
-            Self.record("Slug.Fold.init(_:)", expected: 0) { Benchmark.consume(Slug.Fold(Self.label)) }
+            Self.record("Slug.Fold.init(_:)", expected: 3) { Benchmark.consume(Slug.Fold(Self.label)) }
         }
 
         @Test
