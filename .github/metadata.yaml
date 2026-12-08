@@ -8,4 +8,4 @@ topics:
 readme:
   family: E
 embedded-target: Slug
-layer: compositions
+class: composition
