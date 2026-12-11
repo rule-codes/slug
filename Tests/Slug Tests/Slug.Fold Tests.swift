@@ -118,4 +118,17 @@ extension Slug.Fold.Test.`Edge Case` {
     @Test func `capital dotted i gives plain i`() {
         #expect(Slug.Fold("İ").description == "i")
     }
+
+    @Test func `a fold is not a normalization form`() {
+        #expect(Slug.Fold("\u{D55C}").description == "\u{1112}\u{1161}\u{11AB}")
+        #expect(Slug.Fold("\u{FF21}").description == "\u{FF41}")
+        #expect(Slug.Fold("\u{FB03}\u{133}\u{17F}").description == "ffiijs")
+    }
+
+    @Test func `nonspacing marks are dropped in every script, vowels written as marks included`() {
+        #expect(Slug.Fold("\u{643}\u{64E}\u{62A}\u{64E}\u{628}\u{64E}").description == "\u{643}\u{62A}\u{628}")
+        #expect(Slug.Fold("\u{5E9}\u{5B8}\u{5C1}\u{5DC}\u{5D5}\u{5B9}\u{5DD}").description == "\u{5E9}\u{5DC}\u{5D5}\u{5DD}")
+        #expect(Slug.Fold("\u{915}\u{941}\u{91B}").description == "\u{915}\u{91B}")
+        #expect(Slug.Fold("\u{E01}\u{E34}\u{E19}").description == "\u{E01}\u{E19}")
+    }
 }
