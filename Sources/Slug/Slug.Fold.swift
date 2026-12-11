@@ -1,11 +1,5 @@
 extension Slug {
-    /// A text folded for search and for slugs: two texts that differ only in case, in marks, in
-    /// letter variants or in whitespace give the same fold.
-    ///
-    /// The text is lowercased. Nonspacing marks are dropped, so `é` gives `e`. Letters that do not
-    /// decompose give plain ones: `ß` gives `ss`, `ø` gives `o`, `æ` gives `ae`. Each run of
-    /// whitespace becomes one space, with none at the ends. Folding a fold changes nothing.
-    public struct Fold: Hashable, Sendable, CustomStringConvertible {
+    @frozen public struct Fold: Hashable, Sendable, CustomStringConvertible {
         public let description: String
 
         public init(_ text: some StringProtocol) {
@@ -33,7 +27,6 @@ extension Slug {
 }
 
 extension Slug.Fold {
-    /// The plain letters of lowercase letters that have no canonical decomposition.
     static let plain: [Unicode.Scalar: String] = [
         "\u{DF}": "ss",
         "\u{E6}": "ae",

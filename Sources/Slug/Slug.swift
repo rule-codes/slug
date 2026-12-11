@@ -1,11 +1,6 @@
-/// A short name for an address.
-///
-/// The text holds only `a`–`z`, `0`–`9` and `-`. It is not empty, has no `-` at the start or the
-/// end, and has no two `-` in a row.
-public struct Slug: Hashable, Sendable, LosslessStringConvertible {
+@frozen public struct Slug: Hashable, Sendable, LosslessStringConvertible {
     public let description: String
 
-    /// Fails when `description` breaks the rules of a slug.
     public init?(_ description: String) {
         guard Slug.accepts(description) else { return nil }
         self.description = description
@@ -17,11 +12,6 @@ public struct Slug: Hashable, Sendable, LosslessStringConvertible {
 }
 
 extension Slug {
-    /// The slug of any text, or `nil` when the text leaves nothing.
-    ///
-    /// The text is folded as ``Fold`` does. A full stop and an apostrophe (`'` and `’`) are
-    /// dropped. Every other run of characters that are not ASCII letters or digits becomes one
-    /// `-`, and none stays at the start or the end.
     public init?(label: some StringProtocol) {
         var text = ""
         var gap = false
@@ -51,13 +41,10 @@ extension Slug {
         self.init(accepted: text)
     }
 
-    /// The slug of any text, or `fallback` when the text leaves nothing.
     public init(label: some StringProtocol, fallback: Slug) {
         self = Slug(label: label) ?? fallback
     }
 
-    /// This slug when `taken` does not hold it, otherwise the first free one of `name-2`,
-    /// `name-3`, and so on.
     public func avoiding(_ taken: Set<Slug>) -> Slug {
         guard taken.contains(self) else { return self }
         var number = 2

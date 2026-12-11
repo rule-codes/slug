@@ -1,13 +1,8 @@
 extension Slug.Fold {
-    /// The canonical decomposition of the Unicode Standard (Normalization Form D).
     enum Decomposition {}
 }
 
 extension Slug.Fold.Decomposition {
-    /// Calls `body` with each scalar of `text` in Normalization Form D, in order.
-    ///
-    /// Each run of scalars with a combining class other than 0 is held until it ends and then
-    /// given in canonical order, so no storage is allocated for the text as a whole.
     static func canonical(_ text: some StringProtocol, _ body: (Unicode.Scalar) -> Void) {
         var marks = Marks()
         for scalar in text.unicodeScalars {
@@ -39,8 +34,6 @@ extension Slug.Fold.Decomposition {
         }
     }
 
-    /// Each scalar that has a canonical decomposition, except the Hangul syllables, with its
-    /// full decomposition.
     static let table: [Unicode.Scalar: String] = [
         "\u{C0}": "\u{41}\u{300}",
         "\u{C1}": "\u{41}\u{301}",

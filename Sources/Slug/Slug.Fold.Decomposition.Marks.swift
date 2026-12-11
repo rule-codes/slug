@@ -1,7 +1,4 @@
 extension Slug.Fold.Decomposition {
-    /// A run of scalars with a combining class other than 0, kept in canonical order.
-    ///
-    /// The first 32 are held inline; only a longer run is moved to an array.
     struct Marks {
         private var inline = InlineArray<32, Unicode.Scalar>(repeating: "\u{0}")
         private var count = 0
@@ -10,7 +7,6 @@ extension Slug.Fold.Decomposition {
 }
 
 extension Slug.Fold.Decomposition.Marks {
-    /// Puts `mark` after every held scalar whose combining class is not greater.
     mutating func insert(_ mark: Unicode.Scalar) {
         let order = mark.properties.canonicalCombiningClass
         if spilled.isEmpty, count < inline.count {
@@ -34,7 +30,6 @@ extension Slug.Fold.Decomposition.Marks {
         spilled.insert(mark, at: position)
     }
 
-    /// Gives the held scalars to `body` in order and holds none after.
     mutating func flush(_ body: (Unicode.Scalar) -> Void) {
         if spilled.isEmpty {
             for index in 0..<count { body(inline[index]) }

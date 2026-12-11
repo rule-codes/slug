@@ -12,7 +12,6 @@ extension Slug.Fold.Test {
 }
 
 extension Slug.Fold.Decomposition {
-    /// The scalars that ``canonical(_:_:)`` gives, collected.
     static func canonical(_ text: String) -> [Unicode.Scalar] {
         var scalars: [Unicode.Scalar] = []
         canonical(text) { scalars.append($0) }
