@@ -26,8 +26,6 @@ extension Slug.Fold.Decomposition {
             if let vowel = Unicode.Scalar(0x1161 + syllable % 588 / 28) { body(vowel) }
             if trailing != 0, let final = Unicode.Scalar(0x11A7 + trailing) { body(final) }
         } else if let decomposed = table[scalar] {
-            // swift-linter:disable:next string utf8 scanning
-            // REASON: canonical decomposition (Unicode Standard, Normalization Form D) is defined over Unicode scalars.
             for part in decomposed.unicodeScalars { body(part) }
         } else {
             body(scalar)

@@ -60,15 +60,13 @@ extension Slug.Fold.Test.Unit {
         #expect(Slug.Fold("\u{212B}") == Slug.Fold("\u{C5}"))
     }
 
+    private func scalars(_ text: String) -> [Unicode.Scalar] { Array(text.unicodeScalars) }
+
     @Test func `every decomposition equals its scalar and is whole`() {
         let broken = Slug.Fold.Decomposition.table.filter { scalar, decomposed in
             String(scalar) != decomposed
-                // swift-linter:disable:next string utf8 scanning
-                // REASON: canonical decomposition (Normalization Form D) is defined over Unicode scalars.
-                || Slug.Fold.Decomposition.canonical(decomposed) != Array(decomposed.unicodeScalars)
-                // swift-linter:disable:next string utf8 scanning
-                // REASON: canonical decomposition (Normalization Form D) is defined over Unicode scalars.
-                || Slug.Fold.Decomposition.canonical(String(scalar)) != Array(decomposed.unicodeScalars)
+                || Slug.Fold.Decomposition.canonical(decomposed) != scalars(decomposed)
+                || Slug.Fold.Decomposition.canonical(String(scalar)) != scalars(decomposed)
         }
         #expect(broken.isEmpty)
         #expect(Slug.Fold.Decomposition.table.count == 2081)
