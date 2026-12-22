@@ -4,6 +4,13 @@ Use this package when a text must become a short name in an address, such as the
 
 Class: composition.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/slug", branch: "main")`
+- `.product(name: "Slug", package: "slug")`
+
 ## Products
 
 - `Slug` (library)
