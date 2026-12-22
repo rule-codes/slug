@@ -1,4 +1,4 @@
-@frozen public struct Slug: Hashable, Sendable, LosslessStringConvertible {
+@frozen public struct Slug: Hashable, LosslessStringConvertible {
     public let description: String
 
     public init?(_ description: String) {

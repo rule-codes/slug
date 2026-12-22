@@ -1,5 +1,5 @@
 extension Slug {
-    @frozen public struct Fold: Hashable, Sendable, CustomStringConvertible {
+    @frozen public struct Fold: Hashable, CustomStringConvertible {
         public let description: String
 
         public init(_ text: some StringProtocol) {
