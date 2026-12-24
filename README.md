@@ -2,7 +2,7 @@
 
 Use this package when a text must become a short name in an address, such as the last part of a URL, or when two texts must match in a search although they differ in case, accents or spacing.
 
-Class: composition.
+Class: atom.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
 
