@@ -105,6 +105,27 @@ extension Slug.Fold.Test.`Edge Case` {
         #expect(scalars == expected)
     }
 
+    @Test func `two long runs of marks each keep their own marks`() {
+        let first = String(repeating: "\u{301}", count: 40)
+        let second = String(repeating: "\u{323}", count: 40)
+        let expected: [Unicode.Scalar] =
+            ["a"] + Array(repeating: "\u{301}", count: 40) + ["b"] + Array(repeating: "\u{323}", count: 40)
+        #expect(Slug.Fold.Decomposition.canonical("a" + first + "b" + second) == expected)
+    }
+
+    @Test(arguments: [2, 31, 32, 33, 34, 100, 800])
+    func `marks of many classes are put in the order of their classes, equal ones as they came`(length: Int) {
+        let every = (UInt32(0x300)...0x36F).compactMap(Unicode.Scalar.init)
+            .filter { $0.properties.canonicalCombiningClass != .notReordered && Slug.Fold.Decomposition.table[$0] == nil }
+        let marks = (0..<length).map { every[$0 * 37 % every.count] }
+        let ordered = marks.enumerated().sorted {
+            ($0.element.properties.canonicalCombiningClass, $0.offset) < ($1.element.properties.canonicalCombiningClass, $1.offset)
+        }
+        var text = "a"
+        text.unicodeScalars.append(contentsOf: marks)
+        #expect(Slug.Fold.Decomposition.canonical(text) == ["a"] + ordered.map(\.element))
+    }
+
     @Test func `hangul syllables decompose`() {
         #expect(Slug.Fold.Decomposition.canonical("\u{AC00}\u{D7A3}") == ["\u{1100}", "\u{1161}", "\u{1112}", "\u{1175}", "\u{11C2}"])
     }

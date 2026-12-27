@@ -63,6 +63,12 @@ extension Slug.Test.Unit {
         #expect(Slug(label: "a.b.c")?.description == "abc")
     }
 
+    @Test func `every other punctuation mark splits the slug, a left quotation mark included`() {
+        for mark in ["\u{2018}", "\u{201D}", "\u{2013}", "_", "/", ":", "`", "{", "@", "["] {
+            #expect(Slug(label: "a\(mark)b")?.description == "a-b")
+        }
+    }
+
     @Test func `label that leaves nothing gives the fallback`() throws {
         let fallback = try #require(Slug("untitled"))
         for label in ["", "   ", "...", "'\u{2019}", "&/!", "Привет"] {

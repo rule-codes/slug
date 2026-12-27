@@ -15,15 +15,13 @@ extension Slug {
     public init?(label: some StringProtocol) {
         var text = ""
         var gap = false
-        let units = Fold(label).description.utf8
-        var index = units.startIndex
-        while index < units.endIndex {
-            let unit = units[index]
-            if unit == 0xE2, units[index...].starts(with: "\u{2019}".utf8) {
-                index = units.index(index, offsetBy: 3)
+        var units = Substring(Fold(label).description).utf8
+        while let unit = units.first {
+            if unit == 0xE2, units.starts(with: "\u{2019}".utf8) {
+                units = units.dropFirst(3)
                 continue
             }
-            index = units.index(after: index)
+            units = units.dropFirst()
             switch unit {
             case 0x2E, 0x27:
                 continue
