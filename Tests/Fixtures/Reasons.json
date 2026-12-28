@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Slug/Slug.swift Slug declared Sendable",
+    "digest": "05870d5ae65abdb7",
+    "claim": "toolchain",
+    "reason": "The Swift 6.4.4 compiler crashes on Windows when another module (sql) conforms this frozen type to a protocol that refines SendableMetatype and its Sendable is only inferred, so it is declared; rule-codes/toolchain-issues#139.",
+    "writer": 8511
+  }
+]
